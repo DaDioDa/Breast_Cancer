@@ -15,17 +15,17 @@ Repository並未上傳jpeg與csv資料夾。
 
 # Data Preprocessing & Strategy
 資料處理階段採用ScaleIntensityRangePercentilesd進行強度正規化，剔除極端像素值緩解雜訊影響。執行包含水平翻轉、隨機旋轉與高斯模糊等空間增強。在損失函數方面，選用DiceCELoss，結合Cross Entropy快速收斂特性與Dice Loss優化重疊區域精準度。環境配置4060GPU，512x512的解析度輸入，Batch Size為16，總計進行40個Epoch迭代。
-![](results\training_curve.png)
+![](results/training_curve.png)
 
 # Evaluation & Error Analysis
-![](results\metrics.png)
+![](results/metrics.png)
 模型展現了從乳房攝影影像中擷取特徵的能力，低FPR說明模型並非盲目猜測背景，確實有依照特徵區分健康與病灶組織。召回率保持0.6以上證明了模型確實抓取到了腫瘤的空間與結構特徵。
 
 儘管模型表現出了良好的潛力，但整體Dice與IoU偏低，此限制主要源於資料預處理階段的原圖被壓縮至512x512像素。降解析度導致了細節資料缺失以及壓縮
 
-![](results\1.png)
-![](results\2.png)
-![](results\3.png)
+![](results/1.png)
+![](results/2.png)
+![](results/3.png)
 
 ## 改進方向
 改進方向可以從Patch-based approach或是Sliding Window方面進行嘗試，在記憶體負荷得下的前提以高解析度原圖進行訓練。此外，可以進行Multi-class segmentation的嘗試，將現有的二分類標籤調整為背景、Mass、Calc三類，使分割模型在偵測邊緣的同時，直接完成病灶類型的分類。
