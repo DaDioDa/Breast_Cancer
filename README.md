@@ -1,3 +1,9 @@
+Best Weight透過連結下載  
+[Best Weights Google Drive](https://drive.google.com/file/d/1muGQ_g1spHj3lXWunb2oImn-3v5xppXv/view?usp=sharing)
+
+Repository並未上傳jpeg與csv資料夾。  
+[CBIS-DDSM: Breast Cancer Image Dataset](https://www.kaggle.com/datasets/awsaf49/cbis-ddsm-breast-cancer-image-dataset/data)
+
 # 摘要
 本測驗規劃一個乳腺腫瘤診斷流程，核心採用經ResNet34預訓練權重優化之U-Net架構，以確保醫學影像中病灶邊緣資訊的精確還原與診斷效能。結果顯示，模型在測試集上達到的最高Dice為0.4143，FPR為0.00724，保持約0.63的Recall，證實模型具備特徵擷取能力。目前受限於影像解析度壓縮的訓練瓶頸，可以改善的部分為Patch Image或是Sliding Window等使用高解析度作為模型Input的方式以提升細節判讀精度。
 
